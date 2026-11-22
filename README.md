@@ -54,7 +54,8 @@ Checkout, customer accounts, live product availability, and booking workflows ar
 
 ### Requirements
 
-- [Node.js](https://nodejs.org/) and npm
+- [Node.js](https://nodejs.org/) 20.6 or newer, and npm
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (the free tier is enough)
 
 ### Start the development server
 
@@ -71,28 +72,60 @@ Checkout, customer accounts, live product availability, and booking workflows ar
    npm install
    ```
 
-3. Start the local development server:
+3. Create your local env file from the example and fill in the values (see [Environment variables](#environment-variables)):
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. In MongoDB Atlas, go to **Security > Network Access** and add your current IP address. Otherwise the app can't reach the database.
+
+5. Load the starting product list into the database:
+
+   ```bash
+   npm run seed
+   ```
+
+6. Start the local development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+7. Open [http://localhost:3000](http://localhost:3000) in your browser. To check the database connection, open [http://localhost:3000/api/health](http://localhost:3000/api/health). It should show `"status":"ok"`.
+
+### Environment variables
+
+Real values go in `.env.local`, which Git ignores. `.env.example` lists the same names with placeholders only, so never put real values in it.
+
+| Variable | Required | What it's for |
+| --- | --- | --- |
+| `MONGODB_URI` | Yes | MongoDB Atlas connection string (Atlas > Connect > Drivers). Include the database name, e.g. `.../petshop?retryWrites=true&w=majority`. If your password has characters like `@ : / ? # %`, URL-encode them. |
+| `CLOUDINARY_CLOUD_NAME` | No | Only used by scripts that list or upload images. The site itself loads images from public Cloudinary URLs. |
+| `CLOUDINARY_API_KEY` | No | Same as above. |
+| `CLOUDINARY_API_SECRET` | No | Same as above. Keep it secret. |
+
+The app checks the required variables when it starts. If one is missing or in the wrong format, it stops with a message saying which one. On a hosting provider such as Vercel, add the same variables in the project settings.
 
 ### Available commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the local development server. |
-| `npm run build` | Creates a production build. |
+| `npm run build` | Creates a production build. Needs `MONGODB_URI`, since product pages are built from the database. |
 | `npm run start` | Runs the production build locally. |
 | `npm run lint` | Checks the code for lint errors. |
+| `npm run typecheck` | Checks the TypeScript types without building. |
+| `npm run seed` | Adds or updates products in MongoDB from `scripts/data/products.ts`. Safe to run more than once. |
 
 ## Project layout
 
 | Path | Purpose |
 | --- | --- |
 | `src/app/` | Website pages, including the shop, cart, services, About, and Contact pages. |
+| `src/app/api/` | API routes, e.g. `/api/health`. |
 | `src/components/` | Shared page sections and reusable interface components. |
-| `src/lib/` | Product, service, cart, and utility logic. |
+| `src/lib/` | Shared and browser-safe code: product types, cart, and utility logic. |
 | `src/lib/cloudinary-loader.ts` | Serves product and pet images from Cloudinary (`petcare.lk` folder) with automatic format, quality, and resizing. |
+| `src/server/` | Backend-only code: database connection, env checks, API error handling, Mongoose models, and queries. These files can't be imported into browser code. |
+| `scripts/` | Command-line scripts, such as the product seed script and its data. |
