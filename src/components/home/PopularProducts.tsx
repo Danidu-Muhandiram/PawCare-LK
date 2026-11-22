@@ -4,17 +4,17 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ProductCard } from "@/components/products/ProductCard"
-import { PRODUCTS, CATALOG_DEMO_NOTE } from "@/lib/products"
+import { CATALOG_DEMO_NOTE, type Product } from "@/lib/products"
 
 // Keep the home-page filter order while sharing the shop's catalog and cards.
 const CATEGORIES = ["All Food", "Dog Food", "Bird Food", "Rabbit Food", "Fish Food", "Cat Food"]
 
-export function PopularProducts() {
+export function PopularProducts({ products }: { products: Product[] }) {
     const [activeCategory, setActiveCategory] = useState("All Food")
 
     const filteredProducts = activeCategory === "All Food"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === activeCategory)
+        ? products
+        : products.filter(p => p.category === activeCategory)
 
     return (
         <section className="py-8 md:py-12 bg-white">

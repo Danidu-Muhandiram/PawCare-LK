@@ -7,27 +7,32 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { ProductPurchase } from "@/components/products/ProductPurchase"
 import { ProductCard } from "@/components/products/ProductCard"
-import { PRODUCTS, CATALOG_DEMO_NOTE } from "@/lib/products"
+import { CATALOG_DEMO_NOTE } from "@/lib/products"
+import { getProductBySlug, getProducts, getRelatedProducts } from "@/lib/product-queries"
 
 type Props = { params: Promise<{ slug: string }> }
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 
-export function generateStaticParams() {
-    return PRODUCTS.map(({ slug }) => ({ slug }))
+// Rebuild the page in the background at most once a minute so DB changes show up
+export const revalidate = 60
+
+export async function generateStaticParams() {
+    const products = await getProducts()
+    return products.map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params
-    const product = PRODUCTS.find(item => item.slug === slug)
+    const product = await getProductBySlug(slug)
     return product ? { title: `${product.name} | Pet Shop`, description: product.description } : { title: "Product not found | Pet Shop" }
 }
 
 export default async function ProductPage({ params }: Props) {
     const { slug } = await params
-    const product = PRODUCTS.find(item => item.slug === slug)
+    const product = await getProductBySlug(slug)
     if (!product) notFound()
     const categoryHref = `/shop?category=${encodeURIComponent(product.category)}`
-    const related = PRODUCTS.filter(item => item.id !== product.id && item.category === product.category)
+    const related = await getRelatedProducts(product)
     const inquiryHref = `mailto:hello@petshop.com?subject=${encodeURIComponent(`Product question: ${product.name}`)}&body=${encodeURIComponent(`Hello Pet Shop,\n\nI would like to ask about ${product.name}${product.packSize ? ` (${product.packSize})` : ""}.\nPlease confirm the full ingredient list, feeding guidance, available pack sizes, stock, and current price.\n\nThank you!`)}`
     const availability = product.availability === "in-stock" ? "In stock" : product.availability === "out-of-stock" ? "Out of stock" : "Availability to be confirmed"
 
