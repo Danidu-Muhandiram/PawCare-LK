@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import mongoose from "mongoose"
-import { connectDB } from "@/lib/db"
+import { connectDB } from "@/server/db"
 
 // Always run on request, never cache
 export const dynamic = "force-dynamic"

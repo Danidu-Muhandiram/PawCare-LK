@@ -1,6 +1,7 @@
+import "server-only"
 import { cache } from "react"
-import { connectDB } from "@/lib/db"
-import { ProductModel } from "@/models/Product"
+import { connectDB } from "@/server/db"
+import { ProductModel } from "@/server/models/Product"
 import type { Product } from "@/lib/products"
 
 // Leave out mongo-only fields so the result can be passed to client components

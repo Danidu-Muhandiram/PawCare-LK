@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer"
 import { ProductPurchase } from "@/components/products/ProductPurchase"
 import { ProductCard } from "@/components/products/ProductCard"
 import { CATALOG_DEMO_NOTE } from "@/lib/products"
-import { getProductBySlug, getProducts, getRelatedProducts } from "@/lib/product-queries"
+import { getProductBySlug, getProducts, getRelatedProducts } from "@/server/queries/products"
 
 type Props = { params: Promise<{ slug: string }> }
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"

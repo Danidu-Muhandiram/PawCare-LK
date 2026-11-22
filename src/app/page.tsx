@@ -5,7 +5,7 @@ import { TopCategories } from "@/components/home/TopCategories";
 import { PopularProducts } from "@/components/home/PopularProducts";
 import { Services } from "@/components/home/Services";
 import { Footer } from "@/components/layout/Footer";
-import { getProducts } from "@/lib/product-queries";
+import { getProducts } from "@/server/queries/products";
 import type { Product } from "@/lib/products";
 
 // Refresh product data from the DB at most once a minute

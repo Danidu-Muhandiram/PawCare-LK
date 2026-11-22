@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx --env-file=.env.local scripts/seed-products.ts"
+    "seed": "tsx --conditions=react-server --env-file=.env.local scripts/seed-products.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -17,6 +17,7 @@
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.6.7"
   },

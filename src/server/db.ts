@@ -1,5 +1,6 @@
+import "server-only"
 import mongoose from "mongoose"
-import { env } from "@/lib/env"
+import { env } from "@/server/env"
 
 // Keep one connection across hot reloads and serverless calls,
 // otherwise every request opens a new one.

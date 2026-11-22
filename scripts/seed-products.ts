@@ -3,8 +3,8 @@
 // Run with: npm run seed
 
 import mongoose from "mongoose"
-import { connectDB } from "../src/lib/db"
-import { ProductModel } from "../src/models/Product"
+import { connectDB } from "../src/server/db"
+import { ProductModel } from "../src/server/models/Product"
 import { SEED_PRODUCTS } from "./data/products"
 
 async function seed() {

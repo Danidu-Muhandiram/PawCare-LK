@@ -1,3 +1,4 @@
+import "server-only"
 import { z } from "zod"
 
 // Server-only env vars. Add new ones here so a missing value fails early

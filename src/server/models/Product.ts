@@ -1,3 +1,4 @@
+import "server-only"
 import { Schema, model, models, type Model } from "mongoose"
 import type { Product } from "@/lib/products"
 
