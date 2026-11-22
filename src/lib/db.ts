@@ -1,10 +1,5 @@
 import mongoose from "mongoose"
-
-const MONGODB_URI = process.env.MONGODB_URI
-
-if (!MONGODB_URI) {
-    throw new Error("MONGODB_URI is missing. Add it to .env.local")
-}
+import { env } from "@/lib/env"
 
 // Keep one connection across hot reloads and serverless calls,
 // otherwise every request opens a new one.
@@ -18,7 +13,11 @@ export async function connectDB() {
     if (cache.conn) return cache.conn
 
     if (!cache.promise) {
-        cache.promise = mongoose.connect(MONGODB_URI!, { bufferCommands: false })
+        cache.promise = mongoose.connect(env.MONGODB_URI, {
+            bufferCommands: false,
+            // Fail after 5s instead of the default 30s when Atlas can't be reached
+            serverSelectionTimeoutMS: 5000,
+        })
     }
 
     try {
