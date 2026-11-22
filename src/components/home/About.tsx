@@ -23,12 +23,12 @@ export function About() {
                         <div className="relative w-full max-w-[500px] aspect-square">
                             {/* Image 1 */}
                             <div className="absolute top-0 right-0 w-[65%] aspect-[4/5] overflow-hidden rounded-[2rem] rotate-3 shadow-2xl border-4 border-white z-10 hover:rotate-0 transition-all duration-500">
-                                <Image src="/images/new-dog.png" alt="Happy Dog" fill className="object-cover bg-orange-100" />
+                                <Image src="https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png" alt="Happy Dog" fill className="object-cover bg-orange-100" />
                             </div>
 
                             {/* Image 2 */}
                             <div className="absolute bottom-0 left-4 w-[55%] aspect-square overflow-hidden rounded-[2rem] -rotate-6 shadow-2xl border-4 border-white z-20 hover:rotate-0 transition-all duration-500">
-                                <Image src="/images/new-cat.png" alt="Happy Cat" fill className="object-cover bg-amber-100" />
+                                <Image src="https://res.cloudinary.com/dm-assets/image/upload/v1795290201/petcare.lk/images/new-cat.png" alt="Happy Cat" fill className="object-cover bg-amber-100" />
                             </div>
 
                             {/* Decorative Stick/Doodle */}

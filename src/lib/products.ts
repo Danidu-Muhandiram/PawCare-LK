@@ -22,7 +22,7 @@ export const PRODUCTS: Product[] = [
         category: "Cat Food",
         price: 36.99,
         rating: 4.9,
-        image: "/images/products/whiskas-junior-ocean-fish-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290048/petcare.lk/products/whiskas-junior-ocean-fish-original.webp",
         packSize: "1.1 kg",
     },
     {
@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
         category: "Cat Food",
         price: 30.20,
         rating: 4.9,
-        image: "/images/products/me-o-mackerel-adult-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290045/petcare.lk/products/me-o-mackerel-adult-original.webp",
     },
     {
         id: 103,
@@ -43,7 +43,7 @@ export const PRODUCTS: Product[] = [
         category: "Bird Food",
         price: 12.00,
         rating: 4.9,
-        image: "/images/products/vitakraft-menu-bird-food-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290048/petcare.lk/products/vitakraft-menu-bird-food-original.webp",
         packSize: "650 g",
     },
     {
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
         category: "Rabbit Food",
         price: 27.00,
         rating: 4.9,
-        image: "/images/products/oxbow-essentials-adult-rabbit-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290046/petcare.lk/products/oxbow-essentials-adult-rabbit-original.webp",
         packSize: "5 lb (2.25 kg)",
     },
     {
@@ -65,7 +65,7 @@ export const PRODUCTS: Product[] = [
         category: "Fish Food",
         price: 25.99,
         rating: 4.9,
-        image: "/images/products/tetramin-tropical-flakes-original.jpg",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290047/petcare.lk/products/tetramin-tropical-flakes-original.jpg",
     },
     {
         id: 106,
@@ -75,7 +75,7 @@ export const PRODUCTS: Product[] = [
         category: "Dog Food",
         price: 26.99,
         rating: 4.8,
-        image: "/images/products/drools-chicken-and-egg-adult-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795289991/petcare.lk/products/drools-chicken-and-egg-adult-original.webp",
         packSize: "400 g",
     },
     {
@@ -86,7 +86,7 @@ export const PRODUCTS: Product[] = [
         category: "Dog Food",
         price: 39.99,
         rating: 4.8,
-        image: "/images/products/pedigree-adult-chicken-vegetables-original.webp",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290046/petcare.lk/products/pedigree-adult-chicken-vegetables-original.webp",
         packSize: "10 kg",
     },
 ]

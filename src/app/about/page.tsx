@@ -12,10 +12,10 @@ const VALUES = [
 ]
 
 const MASCOTS = [
-    { name: "Max", role: "Chief taste tester", image: "/images/new-dog.png", description: "Always first in line for a treat. Takes quality control very seriously." },
-    { name: "Luna", role: "Head of naps", image: "/images/new-cat.png", description: "An expert in comfort, cozy corners, and supervising from a distance." },
-    { name: "Barnaby", role: "Resident songbird", image: "/images/cat-bird.png", description: "Brings the morning soundtrack and a little extra cheer to the team." },
-    { name: "Nibbles", role: "Snack inspector", image: "/images/cat-rabbit.png", description: "A discerning judge of crunchy greens and all the little good things." },
+    { name: "Max", role: "Chief taste tester", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png", description: "Always first in line for a treat. Takes quality control very seriously." },
+    { name: "Luna", role: "Head of naps", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290201/petcare.lk/images/new-cat.png", description: "An expert in comfort, cozy corners, and supervising from a distance." },
+    { name: "Barnaby", role: "Resident songbird", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290184/petcare.lk/images/cat-bird.jpg", description: "Brings the morning soundtrack and a little extra cheer to the team." },
+    { name: "Nibbles", role: "Snack inspector", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290187/petcare.lk/images/cat-rabbit.jpg", description: "A discerning judge of crunchy greens and all the little good things." },
 ]
 
 const CARE_LINKS = [
@@ -58,10 +58,10 @@ export default function AboutPage() {
                             <div aria-hidden="true" className="absolute bottom-6 left-1/2 h-[82%] w-[88%] -translate-x-1/2 rounded-[48%] bg-white/10" />
                             <div aria-hidden="true" className="absolute bottom-6 left-[12%] h-5 w-[75%] rounded-full bg-secondary/20 blur-xl" />
                             <div className="absolute bottom-6 left-0 top-0 w-[64%] -rotate-3">
-                                <Image src="/images/new-dog.png" alt="A happy beagle, part of the Pet Shop family" fill priority sizes="(max-width: 767px) 60vw, 30vw" className="object-contain object-bottom drop-shadow-xl" />
+                                <Image src="https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png" alt="A happy beagle, part of the Pet Shop family" fill priority sizes="(max-width: 767px) 60vw, 30vw" className="object-contain object-bottom drop-shadow-xl" />
                             </div>
                             <div className="absolute bottom-4 right-0 top-[14%] w-[56%] rotate-3">
-                                <Image src="/images/new-cat.png" alt="A black and white cat sitting beside the beagle" fill priority sizes="(max-width: 767px) 50vw, 26vw" className="object-contain object-bottom drop-shadow-xl" />
+                                <Image src="https://res.cloudinary.com/dm-assets/image/upload/v1795290201/petcare.lk/images/new-cat.png" alt="A black and white cat sitting beside the beagle" fill priority sizes="(max-width: 767px) 50vw, 26vw" className="object-contain object-bottom drop-shadow-xl" />
                             </div>
                             <div className="absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/60 bg-[#fffaf3] px-4 py-2.5 text-sm font-bold text-secondary shadow-lg shadow-black/5">
                                 <Heart aria-hidden="true" className="h-4 w-4 text-[#B93800]" />

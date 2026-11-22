@@ -12,7 +12,7 @@ const featuredCatFood = PRODUCTS.find(product => product.id === 102)!
 const PET_VARIANTS = {
     dog: {
         label: "Dogs",
-        image: "/images/new-dog.png",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png",
         alt: "Happy beagle sitting beside its food",
         badge: ["More happy", "tail wags."],
         category: "Dog Food",
@@ -21,7 +21,7 @@ const PET_VARIANTS = {
     },
     cat: {
         label: "Cats",
-        image: "/images/hero-cat-waving.png",
+        image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290194/petcare.lk/images/hero-cat-waving.png",
         alt: "Orange tabby cat raising a paw",
         badge: ["More purrs.", "More joy."],
         category: "Cat Food",

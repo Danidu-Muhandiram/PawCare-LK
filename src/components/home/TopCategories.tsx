@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button"
 
 // Categories Data details
 const CATEGORIES = [
-    { id: "dog-food", name: "Dog Food", image: "/images/cat-dog.png" },
-    { id: "cat-food", name: "Cat Food", image: "/images/pets/tabby-kitten.png" },
-    { id: "bird-food", name: "Bird Food", image: "/images/pets/lovebird-cutout.png" },
-    { id: "fish-food", name: "Fish Food", image: "/images/cat-fish.png" },
-    { id: "rabbit-food", name: "Rabbit Food", image: "/images/cat-rabbit.png" },
+    { id: "dog-food", name: "Dog Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-dog.jpg" },
+    { id: "cat-food", name: "Cat Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290404/petcare.lk/pets/tabby-kitten.png" },
+    { id: "bird-food", name: "Bird Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290402/petcare.lk/pets/lovebird-cutout.png" },
+    { id: "fish-food", name: "Fish Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-fish.jpg" },
+    { id: "rabbit-food", name: "Rabbit Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290187/petcare.lk/images/cat-rabbit.jpg" },
 ]
 
 export function TopCategories() {

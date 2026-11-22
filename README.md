@@ -95,4 +95,4 @@ Checkout, customer accounts, live product availability, and booking workflows ar
 | `src/app/` | Website pages, including the shop, cart, services, About, and Contact pages. |
 | `src/components/` | Shared page sections and reusable interface components. |
 | `src/lib/` | Product, service, cart, and utility logic. |
-| `public/images/` | Product and pet images used on the website. |
+| `src/lib/cloudinary-loader.ts` | Serves product and pet images from Cloudinary (`petcare.lk` folder) with automatic format, quality, and resizing. |

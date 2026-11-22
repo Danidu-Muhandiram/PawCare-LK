@@ -98,7 +98,7 @@ export function Services() {
                         {/* Dog Image */}
                         <div className="relative mt-4 h-56 w-full max-w-[300px] self-center pointer-events-none">
                             <Image 
-                                src="/images/new-dog.png" 
+                                src="https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png" 
                                 alt="Happy beagle representing veterinary care"
                                 fill
                                 sizes="(min-width: 1024px) 30vw, 300px"
@@ -134,7 +134,7 @@ export function Services() {
                                 {/* Pet Image with blend-multiply */}
                                 <div className="relative w-24 h-28 xl:w-34 xl:h-34 self-end shrink-0 pointer-events-none mix-blend-multiply">
                                     <Image 
-                                        src="/images/cat-rabbit.png" 
+                                        src="https://res.cloudinary.com/dm-assets/image/upload/v1795290187/petcare.lk/images/cat-rabbit.jpg" 
                                         alt="Pet Pharmacy"
                                         fill
                                         sizes="(min-width: 1280px) 136px, 96px"
@@ -164,7 +164,7 @@ export function Services() {
                                 {/* Pet Image with blend-multiply */}
                                 <div className="relative w-24 h-28 xl:w-34 xl:h-34 self-end shrink-0 pointer-events-none mix-blend-multiply">
                                     <Image 
-                                        src="/images/cat-dog.png" 
+                                        src="https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-dog.jpg" 
                                         alt="Home Visits"
                                         fill
                                         sizes="(min-width: 1280px) 136px, 96px"
@@ -194,7 +194,7 @@ export function Services() {
                                         <ServiceArrow />
                                         <div className="relative h-24 w-20 shrink-0 pointer-events-none mix-blend-multiply">
                                             <Image
-                                                src="/images/new-bag.png"
+                                                src="https://res.cloudinary.com/dm-assets/image/upload/v1795290200/petcare.lk/images/new-bag.png"
                                                 alt="Pet Food"
                                                 fill
                                                 sizes="80px"
@@ -221,7 +221,7 @@ export function Services() {
                                         <ServiceArrow />
                                         <div className="relative h-22 w-18 shrink-0 pointer-events-none mix-blend-multiply">
                                             <Image
-                                                src="/images/new-tin.png"
+                                                src="https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-tin.png"
                                                 alt="Delivery"
                                                 fill
                                                 sizes="72px"
@@ -248,7 +248,7 @@ export function Services() {
                                         <ServiceArrow />
                                         <div className="relative h-22 w-20 shrink-0 pointer-events-none mix-blend-multiply">
                                             <Image
-                                                src="/images/cat-cat.png"
+                                                src="https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-cat.jpg"
                                                 alt="Nutrition"
                                                 fill
                                                 sizes="80px"
