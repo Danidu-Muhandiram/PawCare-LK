@@ -8,13 +8,14 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { useCart, type CartItem } from "@/lib/cart"
 import { CATALOG_DEMO_NOTE } from "@/lib/products"
+import { formatLKR } from "@/lib/money"
 
 const subscribeToHydration = () => () => {}
 const getClientSnapshot = () => true
 const getServerSnapshot = () => false
-const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
-const money = (cents: number) => currency.format(cents / 100)
-const itemTotal = (item: CartItem) => Math.round(item.price * 100) * item.quantity
+const money = formatLKR
+// Prices in the cart are already in cents
+const itemTotal = (item: CartItem) => item.price * item.quantity
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 function CartSkeleton() {
@@ -42,12 +43,12 @@ export default function CartPage() {
     const updateQuantity = (item: CartItem, delta: number) => {
         const nextQuantity = Math.max(1, item.quantity + delta)
         if (nextQuantity === item.quantity) return
-        changeQuantity(item.id, delta)
+        changeQuantity(item.sku, delta)
         setDraftReady(false)
-        setAnnouncement(`${item.name}: quantity ${nextQuantity}. Item total ${money(Math.round(item.price * 100) * nextQuantity)}.`)
+        setAnnouncement(`${item.name}: quantity ${nextQuantity}. Item total ${money(item.price * nextQuantity)}.`)
     }
     const removeFromCart = (item: CartItem) => {
-        removeItem(item.id)
+        removeItem(item.sku)
         setRemovedItem({ ...item })
         setDraftReady(false)
         setAnnouncement(`${item.name} removed. Use Undo to restore it.`)
@@ -64,7 +65,7 @@ export default function CartPage() {
         "I would like to ask about these items:",
         "Prices shown are demo values. Please confirm actual pricing.",
         "",
-        ...cartItems.map((item, index) => `${index + 1}. ${item.name}\n${item.category} | Quantity: ${item.quantity}\n${money(Math.round(item.price * 100))} each | Item total: ${money(itemTotal(item))}\n`),
+        ...cartItems.map((item, index) => `${index + 1}. ${item.name} (${item.variantLabel})\nSKU: ${item.sku} | Quantity: ${item.quantity}\n${money(item.price)} each | Item total: ${money(itemTotal(item))}\n`),
         `Items subtotal: ${money(subtotalCents)}`,
         "",
         "Please confirm availability, delivery, and any applicable taxes before I place an order.",
@@ -107,8 +108,8 @@ export default function CartPage() {
                             <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-600 md:text-base">Find food, treats, and everyday favorites for your best friend. Your picks will be waiting here.</p>
                             <Link href="/shop" className={`group mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-secondary md:text-base ${focusClass}`}>Explore the shop<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-1" /></Link>
                             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                                <Link href="/shop?category=Dog%20Food" className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-600 hover:border-primary/40 hover:text-secondary ${focusClass}`}>Shop for dogs</Link>
-                                <Link href="/shop?category=Cat%20Food" className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-600 hover:border-primary/40 hover:text-secondary ${focusClass}`}>Shop for cats</Link>
+                                <Link href="/shop?pet=dog" className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-600 hover:border-primary/40 hover:text-secondary ${focusClass}`}>Shop for dogs</Link>
+                                <Link href="/shop?pet=cat" className={`inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-600 hover:border-primary/40 hover:text-secondary ${focusClass}`}>Shop for cats</Link>
                             </div>
                         </div>
                     ) : (
@@ -120,13 +121,13 @@ export default function CartPage() {
                                 </div>
                                 <ul aria-labelledby="cart-items-title" className="divide-y divide-slate-100">
                                     {cartItems.map(item => (
-                                        <li key={item.id} className="py-5 last:pb-0">
+                                        <li key={item.sku} className="py-5 last:pb-0">
                                             <div className="flex items-start gap-3 sm:gap-4">
                                                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#F8F7F4] sm:h-24 sm:w-24"><Image src={item.image} alt={item.name} fill sizes="(min-width: 640px) 96px, 80px" className="object-contain p-2" /></div>
                                                 <div className="min-w-0 flex-1">
                                                     <p className="text-xs font-bold uppercase tracking-wider text-[#B93800]">{item.category}</p>
                                                     <h3 title={item.name} className="mt-1 line-clamp-2 text-base font-bold leading-6 text-secondary">{item.name}</h3>
-                                                    <p className="mt-2 text-sm tabular-nums text-slate-500">{money(Math.round(item.price * 100))} each</p>
+                                                    <p className="mt-2 text-sm tabular-nums text-slate-500"><span className="font-semibold text-secondary">{item.variantLabel}</span> · {money(item.price)} each</p>
                                                 </div>
                                             </div>
                                             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:ml-28">

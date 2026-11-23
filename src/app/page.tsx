@@ -6,23 +6,23 @@ import { PopularProducts } from "@/components/home/PopularProducts";
 import { Services } from "@/components/home/Services";
 import { Footer } from "@/components/layout/Footer";
 import { getProducts } from "@/server/queries/products";
-import type { Product } from "@/lib/products";
+import type { PetType, Product } from "@/lib/products";
 
 // Refresh product data from the DB at most once a minute
 export const revalidate = 60;
 
-// Products shown in the hero. Falls back to the first product in that category.
-const HERO_PRODUCT_IDS = { dog: 106, cat: 102 };
+// Products shown in the hero. Falls back to the first product for that pet.
+const HERO_PRODUCT_SLUGS = { dog: "drools-chicken-egg-adult", cat: "me-o-mackerel-adult" };
 
-function pickProduct(products: Product[], id: number, category: string) {
-  return products.find(p => p.id === id) ?? products.find(p => p.category === category) ?? products[0];
+function pickProduct(products: Product[], slug: string, pet: PetType) {
+  return products.find(p => p.slug === slug) ?? products.find(p => p.petTypes.includes(pet)) ?? products[0];
 }
 
 export default async function Home() {
   const products = await getProducts();
   const featured = {
-    dog: pickProduct(products, HERO_PRODUCT_IDS.dog, "Dog Food"),
-    cat: pickProduct(products, HERO_PRODUCT_IDS.cat, "Cat Food"),
+    dog: pickProduct(products, HERO_PRODUCT_SLUGS.dog, "dog"),
+    cat: pickProduct(products, HERO_PRODUCT_SLUGS.cat, "cat"),
   };
 
   return (

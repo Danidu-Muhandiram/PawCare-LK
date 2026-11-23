@@ -7,29 +7,25 @@ import { ChevronRight, PawPrint, Search, ShoppingBag, SlidersHorizontal, X } fro
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { ProductCard } from "@/components/products/ProductCard"
-import { CATALOG_DEMO_NOTE, type Product } from "@/lib/products"
+import { CATALOG_DEMO_NOTE, PET_LABELS, PET_TYPES, lowestPrice, productKicker, type Product } from "@/lib/products"
 
-const CATEGORIES = [
+// Filter by pet, e.g. /shop?pet=dog
+const CATEGORIES: { value: string; label: string }[] = [
     { value: "All", label: "All pets" },
-    { value: "Dog Food", label: "Dogs" },
-    { value: "Cat Food", label: "Cats" },
-    { value: "Bird Food", label: "Birds" },
-    { value: "Rabbit Food", label: "Rabbits" },
-    { value: "Fish Food", label: "Fish" },
+    ...PET_TYPES.map(pet => ({ value: pet, label: PET_LABELS[pet].plural })),
 ]
 
 const SORT_OPTIONS = [
     { value: "featured", label: "Featured" },
     { value: "price-low", label: "Price: low to high" },
     { value: "price-high", label: "Price: high to low" },
-    { value: "rating", label: "Top rated" },
     { value: "name", label: "Name: A to Z" },
 ]
 
 function ShopPageContent({ products }: { products: Product[] }) {
     const searchParams = useSearchParams()
     const searchQuery = searchParams.get("query") ?? ""
-    const requestedCategory = searchParams.get("category") ?? "All"
+    const requestedCategory = searchParams.get("pet") ?? "All"
     const selectedCategory = CATEGORIES.some(category => category.value === requestedCategory) ? requestedCategory : "All"
     const requestedSort = searchParams.get("sort") ?? "featured"
     const sortBy = SORT_OPTIONS.some(option => option.value === requestedSort) ? requestedSort : "featured"
@@ -39,10 +35,10 @@ function ShopPageContent({ products }: { products: Product[] }) {
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
     // Next's history integration keeps filters, incoming hero links, and Back navigation in sync.
-    const updateFilters = (changes: Partial<Record<"query" | "category" | "sort", string>>, push = false) => {
+    const updateFilters = (changes: Partial<Record<"query" | "pet" | "sort", string>>, push = false) => {
         const params = new URLSearchParams(window.location.search)
         Object.entries(changes).forEach(([key, value]) => {
-            if (!value || (key === "category" && value === "All") || (key === "sort" && value === "featured")) params.delete(key)
+            if (!value || (key === "pet" && value === "All") || (key === "sort" && value === "featured")) params.delete(key)
             else params.set(key, value)
         })
         const query = params.toString()
@@ -50,15 +46,14 @@ function ShopPageContent({ products }: { products: Product[] }) {
         if (push) window.history.pushState(null, "", url)
         else window.history.replaceState(null, "", url)
     }
-    const clearFilters = () => updateFilters({ category: "All", query: "" })
+    const clearFilters = () => updateFilters({ pet: "All", query: "" })
 
     const filteredProducts = products.filter(product =>
-        (selectedCategory === "All" || product.category === selectedCategory) &&
-        `${product.name} ${product.category}`.toLowerCase().includes(normalizedQuery)
+        (selectedCategory === "All" || product.petTypes.some(pet => pet === selectedCategory)) &&
+        `${product.name} ${product.brand ?? ""} ${productKicker(product)}`.toLowerCase().includes(normalizedQuery)
     ).sort((a, b) => {
-        if (sortBy === "price-low") return a.price - b.price
-        if (sortBy === "price-high") return b.price - a.price
-        if (sortBy === "rating") return b.rating - a.rating
+        if (sortBy === "price-low") return lowestPrice(a) - lowestPrice(b)
+        if (sortBy === "price-high") return lowestPrice(b) - lowestPrice(a)
         if (sortBy === "name") return a.name.localeCompare(b.name)
         return 0
     })
@@ -98,10 +93,10 @@ function ShopPageContent({ products }: { products: Product[] }) {
                             </button>
                             <div id="shop-categories" className={`${mobileFiltersOpen ? "flex" : "hidden"} mt-3 flex-wrap gap-2 lg:mt-5 lg:flex lg:flex-col`}>
                                 {CATEGORIES.map(category => {
-                                    const count = category.value === "All" ? products.length : products.filter(product => product.category === category.value).length
+                                    const count = category.value === "All" ? products.length : products.filter(product => product.petTypes.some(pet => pet === category.value)).length
                                     const selected = selectedCategory === category.value
                                     return (
-                                        <button key={category.value} type="button" aria-pressed={selected} onClick={() => updateFilters({ category: category.value }, true)} className={`inline-flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selected ? "border-primary/25 bg-orange-50 text-[#B93800]" : "border-transparent text-slate-600 hover:border-orange-100 hover:bg-orange-50/60 hover:text-secondary"}`}>
+                                        <button key={category.value} type="button" aria-pressed={selected} onClick={() => updateFilters({ pet: category.value }, true)} className={`inline-flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${selected ? "border-primary/25 bg-orange-50 text-[#B93800]" : "border-transparent text-slate-600 hover:border-orange-100 hover:bg-orange-50/60 hover:text-secondary"}`}>
                                             {category.label}<span className={`rounded-full px-2 py-0.5 text-xs ${selected ? "bg-white" : "bg-slate-100"}`}>{count}</span>
                                         </button>
                                     )
@@ -112,7 +107,7 @@ function ShopPageContent({ products }: { products: Product[] }) {
                         <div className="min-w-0">
                             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                                 <div>
-                                    <h2 id="shop-results-title" className="text-2xl font-black tracking-tight text-secondary md:text-[28px]">{selectedCategory === "All" ? "Find their favorites" : selectedCategory}</h2>
+                                    <h2 id="shop-results-title" className="text-2xl font-black tracking-tight text-secondary md:text-[28px]">{selectedCategory === "All" ? "Find their favorites" : `For ${activeCategory.label.toLowerCase()}`}</h2>
                                     <p role="status" aria-live="polite" aria-atomic="true" className="mt-1 text-sm leading-relaxed text-slate-600">{filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}{hasFilters ? " matching your filters" : " for happy pets"}</p>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-2">
@@ -125,7 +120,7 @@ function ShopPageContent({ products }: { products: Product[] }) {
                             <p className="mb-4 text-xs leading-relaxed text-slate-500">{CATALOG_DEMO_NOTE}</p>
                             {hasFilters && (
                                 <div aria-label="Active filters" className="mb-5 flex flex-wrap gap-2">
-                                    {selectedCategory !== "All" && <button type="button" onClick={() => updateFilters({ category: "All" })} aria-label={`Remove ${selectedCategory} filter`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-3 text-sm text-secondary hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{activeCategory.label}<X aria-hidden="true" className="h-3.5 w-3.5" /></button>}
+                                    {selectedCategory !== "All" && <button type="button" onClick={() => updateFilters({ pet: "All" })} aria-label={`Remove ${activeCategory.label} filter`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-3 text-sm text-secondary hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{activeCategory.label}<X aria-hidden="true" className="h-3.5 w-3.5" /></button>}
                                     {normalizedQuery && <button type="button" onClick={() => updateFilters({ query: "" })} aria-label="Remove search filter" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-orange-200 bg-white px-3 text-sm text-secondary hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><span className="truncate">Search: {searchQuery.trim()}</span><X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /></button>}
                                 </div>
                             )}

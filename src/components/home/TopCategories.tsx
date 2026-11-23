@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button"
 
 // Categories Data details
 const CATEGORIES = [
-    { id: "dog-food", name: "Dog Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-dog.jpg" },
-    { id: "cat-food", name: "Cat Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290404/petcare.lk/pets/tabby-kitten.png" },
-    { id: "bird-food", name: "Bird Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290402/petcare.lk/pets/lovebird-cutout.png" },
-    { id: "fish-food", name: "Fish Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-fish.jpg" },
-    { id: "rabbit-food", name: "Rabbit Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290187/petcare.lk/images/cat-rabbit.jpg" },
+    { id: "dog-food", pet: "dog", name: "Dog Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-dog.jpg" },
+    { id: "cat-food", pet: "cat", name: "Cat Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290404/petcare.lk/pets/tabby-kitten.png" },
+    { id: "bird-food", pet: "bird", name: "Bird Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290402/petcare.lk/pets/lovebird-cutout.png" },
+    { id: "fish-food", pet: "fish", name: "Fish Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290185/petcare.lk/images/cat-fish.jpg" },
+    { id: "rabbit-food", pet: "rabbit", name: "Rabbit Food", image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290187/petcare.lk/images/cat-rabbit.jpg" },
 ]
 
 export function TopCategories() {
@@ -89,7 +89,7 @@ export function TopCategories() {
                     className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden -mx-4 px-4 md:mx-0 md:px-0"
                 >
                     {CATEGORIES.map((cat) => (
-                        <Link key={cat.id} href={`/shop?category=${encodeURIComponent(cat.name)}`} aria-label={`Shop ${cat.name}`} className="focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-slate-900 min-w-[280px] md:min-w-[320px] lg:min-w-[300px] flex-shrink-0 snap-center group bg-white rounded-[1.5rem] md:rounded-[2rem] p-4 md:p-5 h-[240px] md:h-[220px] relative overflow-hidden hover:shadow-xl hover:shadow-orange-900/10 transition-all duration-500 hover:-translate-y-2">
+                        <Link key={cat.id} href={`/shop?pet=${cat.pet}`} aria-label={`Shop ${cat.name}`} className="focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-slate-900 min-w-[280px] md:min-w-[320px] lg:min-w-[300px] flex-shrink-0 snap-center group bg-white rounded-[1.5rem] md:rounded-[2rem] p-4 md:p-5 h-[240px] md:h-[220px] relative overflow-hidden hover:shadow-xl hover:shadow-orange-900/10 transition-all duration-500 hover:-translate-y-2">
 
                             {/* Category Name */}
                             <h3 className="text-lg md:text-xl font-black text-slate-900 relative z-10 group-hover:text-[#E85C24] transition-colors">

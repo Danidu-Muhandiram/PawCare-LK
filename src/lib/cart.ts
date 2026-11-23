@@ -2,17 +2,23 @@
 
 import { useMemo, useSyncExternalStore } from "react"
 
+// One line in the browser cart = one pack size (SKU).
+// price is only for showing totals; the server works out the real price at checkout.
 export type CartProduct = {
-    id: number
+    sku: string
+    productId: string
+    slug: string
     name: string
-    category: string
-    price: number
+    variantLabel: string
+    category: string // display label, e.g. "Cat Food"
+    price: number // cents
     image: string
 }
 
 export type CartItem = CartProduct & { quantity: number }
 
-const STORAGE_KEY = "pet-shop-cart"
+// v2: items are keyed by SKU and prices are in cents (LKR). Old v1 carts are ignored.
+const STORAGE_KEY = "pet-shop-cart-v2"
 const CHANGE_EVENT = "pet-shop-cart-change"
 let memorySnapshot = "[]"
 let storageUnavailable = false
@@ -33,9 +39,10 @@ function parseItems(snapshot: string): CartItem[] {
         if (!Array.isArray(items)) return []
         return items.filter((item): item is CartItem =>
             item !== null && typeof item === "object" &&
-            Number.isInteger(item.id) && typeof item.name === "string" &&
-            typeof item.category === "string" && typeof item.image === "string" &&
-            Number.isFinite(item.price) && item.price >= 0 &&
+            typeof item.sku === "string" && typeof item.productId === "string" &&
+            typeof item.slug === "string" && typeof item.name === "string" &&
+            typeof item.variantLabel === "string" && typeof item.category === "string" &&
+            typeof item.image === "string" && Number.isSafeInteger(item.price) && item.price >= 0 &&
             Number.isInteger(item.quantity) && item.quantity > 0
         )
     } catch {
@@ -68,20 +75,21 @@ function subscribe(onChange: () => void) {
 function addItem(product: CartProduct, quantity = 1) {
     if (!Number.isSafeInteger(quantity) || quantity < 1) return
     const items = parseItems(getSnapshot())
-    const existing = items.find(item => item.id === product.id)
+    const existing = items.find(item => item.sku === product.sku)
+    const { sku, productId, slug, name, variantLabel, category, price, image } = product
     saveItems(existing
-        ? items.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item)
-        : [...items, { id: product.id, name: product.name, category: product.category, price: product.price, image: product.image, quantity }])
+        ? items.map(item => item.sku === sku ? { ...item, quantity: Math.min(99, item.quantity + quantity) } : item)
+        : [...items, { sku, productId, slug, name, variantLabel, category, price, image, quantity: Math.min(99, quantity) }])
 }
 
-function changeQuantity(id: number, delta: number) {
-    saveItems(parseItems(getSnapshot()).map(item => item.id === id
-        ? { ...item, quantity: Math.max(1, item.quantity + delta) }
+function changeQuantity(sku: string, delta: number) {
+    saveItems(parseItems(getSnapshot()).map(item => item.sku === sku
+        ? { ...item, quantity: Math.min(99, Math.max(1, item.quantity + delta)) }
         : item))
 }
 
-function removeItem(id: number) {
-    saveItems(parseItems(getSnapshot()).filter(item => item.id !== id))
+function removeItem(sku: string) {
+    saveItems(parseItems(getSnapshot()).filter(item => item.sku !== sku))
 }
 
 function clearCart() {

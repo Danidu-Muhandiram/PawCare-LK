@@ -83,7 +83,7 @@ export async function parseBody<T extends z.ZodType>(req: Request, schema: T): P
     return schema.parse(data)
 }
 
-// Same check for query string params, e.g. /api/products?category=Cat%20Food
+// Same check for query string params, e.g. /api/products?pet=cat
 export function parseQuery<T extends z.ZodType>(req: Request, schema: T): z.infer<T> {
     const params = Object.fromEntries(new URL(req.url).searchParams)
     return schema.parse(params)

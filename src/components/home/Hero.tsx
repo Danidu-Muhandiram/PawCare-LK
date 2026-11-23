@@ -4,7 +4,8 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Cat, Dog, Heart, PawPrint } from "lucide-react"
-import { productHref, type Product } from "@/lib/products"
+import { formatLKR } from "@/lib/money"
+import { defaultVariant, hasPriceRange, lowestPrice, productHref, variantPrice, type Product } from "@/lib/products"
 
 const PET_VARIANTS = {
     dog: {
@@ -12,7 +13,6 @@ const PET_VARIANTS = {
         image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290209/petcare.lk/images/new-dog.png",
         alt: "Happy beagle sitting beside its food",
         badge: ["More happy", "tail wags."],
-        category: "Dog Food",
         cta: "Shop Dog Food",
     },
     cat: {
@@ -20,7 +20,6 @@ const PET_VARIANTS = {
         image: "https://res.cloudinary.com/dm-assets/image/upload/v1795290194/petcare.lk/images/hero-cat-waving.png",
         alt: "Orange tabby cat raising a paw",
         badge: ["More purrs.", "More joy."],
-        category: "Cat Food",
         cta: "Shop Cat Food",
     },
 } as const
@@ -72,6 +71,7 @@ export function Hero({ featured }: { featured: Record<PetType, Product> }) {
     const [selectionVersion, setSelectionVersion] = useState(0)
     const pet = PET_VARIANTS[activePet]
     const featuredProduct = featured[activePet]
+    const featuredPrice = hasPriceRange(featuredProduct) ? `From ${formatLKR(lowestPrice(featuredProduct))}` : formatLKR(variantPrice(defaultVariant(featuredProduct)))
 
     useEffect(() => {
         const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -131,7 +131,7 @@ export function Hero({ featured }: { featured: Record<PetType, Product> }) {
                             Real ingredients. Balanced nutrition.<br className="hidden lg:block" /> More happy tail wags.
                         </p>
                         <div className="mt-4 flex w-full items-center justify-center gap-3 md:mt-5 md:w-auto md:flex-wrap md:justify-start">
-                            <Link href={`/shop?category=${encodeURIComponent(pet.category)}`} className="group inline-flex min-h-12 min-w-[158px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-secondary px-4 text-sm font-bold text-white shadow-lg shadow-black/10 transition-[translate,background-color,box-shadow] duration-200 hover:bg-slate-800 hover:shadow-xl hover:shadow-black/15 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none md:min-w-[184px] md:gap-3 md:px-5 md:text-base">
+                            <Link href={`/shop?pet=${activePet}`} className="group inline-flex min-h-12 min-w-[158px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-secondary px-4 text-sm font-bold text-white shadow-lg shadow-black/10 transition-[translate,background-color,box-shadow] duration-200 hover:bg-slate-800 hover:shadow-xl hover:shadow-black/15 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none md:min-w-[184px] md:gap-3 md:px-5 md:text-base">
                                 {pet.cta} <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1 motion-reduce:transition-none" />
                             </Link>
                             <Link href="/shop" className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl px-1 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:rounded-2xl md:border md:border-white/30 md:bg-white/5 md:px-4 md:text-base md:hover:border-white/60 md:hover:bg-white/15">
@@ -199,8 +199,8 @@ export function Hero({ featured }: { featured: Record<PetType, Product> }) {
                             </div>
                             <div key={activePet} className="hero-content-enter min-w-0 flex-1 text-secondary">
                                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary md:text-xs">Demo price</p>
-                                <h2 className="text-sm font-bold leading-snug md:mt-1 md:text-base">{featuredProduct.name}<br />{featuredProduct.packSize ?? featuredProduct.category}</h2>
-                                <div className="mt-2 flex items-center justify-between gap-2 md:mt-3"><span className="text-xl font-black tracking-tight md:text-2xl">${featuredProduct.price.toFixed(2)}</span><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-white shadow-md transition-[transform,background-color] duration-200 group-hover:bg-primary group-focus-visible:bg-primary motion-safe:group-hover:scale-105 motion-reduce:transition-none md:h-11 md:w-11"><ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none md:h-5 md:w-5" /></span></div>
+                                <h2 className="text-sm font-bold leading-snug md:mt-1 md:text-base">{featuredProduct.name}<br />{featuredProduct.variants.map(v => v.label).join(" · ")}</h2>
+                                <div className="mt-2 flex items-center justify-between gap-2 md:mt-3"><span className="text-xl font-black tracking-tight md:text-2xl">{featuredPrice}</span><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-white shadow-md transition-[transform,background-color] duration-200 group-hover:bg-primary group-focus-visible:bg-primary motion-safe:group-hover:scale-105 motion-reduce:transition-none md:h-11 md:w-11"><ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none md:h-5 md:w-5" /></span></div>
                             </div>
                         </Link>
                     </div>
