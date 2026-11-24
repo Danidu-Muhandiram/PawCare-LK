@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LayoutDashboard, LogOut, MapPin, Package, UserRound } from "lucide-react"
 import { focusRing } from "@/components/forms/styles"
+import { LogoutButton } from "@/components/account/LogoutButton"
 
 const LINKS = [
     { href: "/account", label: "Overview", icon: LayoutDashboard },
@@ -36,11 +37,10 @@ export function AccountNav() {
                     )
                 })}
                 <li className="shrink-0 lg:mt-2 lg:border-t lg:border-slate-100 lg:pt-2">
-                    {/* TODO: sign out with Better Auth. For now it just goes to the login page. */}
-                    <Link href="/login" className={`flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 lg:border-transparent lg:bg-transparent lg:px-3 ${focusRing}`}>
+                    <LogoutButton className={`flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 lg:border-transparent lg:bg-transparent lg:px-3 ${focusRing}`}>
                         <LogOut aria-hidden="true" className="h-4 w-4" />
                         Log out
-                    </Link>
+                    </LogoutButton>
                 </li>
             </ul>
         </nav>

@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer"
 import { useCart, type CartItem } from "@/lib/cart"
 import { CATALOG_DEMO_NOTE } from "@/lib/products"
 import { formatLKR } from "@/lib/money"
+import { useCurrentUser } from "@/lib/use-current-user"
 
 const subscribeToHydration = () => () => {}
 const getClientSnapshot = () => true
@@ -33,6 +34,7 @@ function CartSkeleton() {
 
 export default function CartPage() {
     const { items: cartItems, changeQuantity, removeItem, addItem } = useCart()
+    const { user, loaded: userLoaded } = useCurrentUser()
     const isHydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot)
     const [removedItem, setRemovedItem] = useState<CartItem | null>(null)
     const [announcement, setAnnouncement] = useState("")
@@ -151,13 +153,16 @@ export default function CartPage() {
                                 <p className="mt-2 text-xs leading-relaxed text-slate-500">{CATALOG_DEMO_NOTE}</p>
                                 <dl className="mt-5 space-y-3 text-sm text-slate-600">
                                     <div className="flex items-center justify-between gap-3"><dt>Items</dt><dd className="font-semibold tabular-nums text-secondary">{cartCount}</dd></div>
-                                    <div className="flex items-center justify-between gap-3"><dt>Delivery &amp; tax</dt><dd className="text-right">To be confirmed</dd></div>
+                                    <div className="flex items-center justify-between gap-3"><dt>Delivery</dt><dd className="text-right">Calculated at checkout</dd></div>
                                     <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-orange-100 pt-4 text-secondary"><dt className="font-bold">Items subtotal</dt><dd className="text-2xl font-black tabular-nums tracking-tight">{money(subtotalCents)}</dd></div>
                                 </dl>
-                                <p className="mt-3 text-xs leading-relaxed text-slate-500">Availability, delivery, and any applicable taxes are confirmed by our team before you place an order.</p>
-                                <a href={inquiryHref} onClick={() => setDraftReady(true)} className={`mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 text-sm font-bold text-white transition-colors hover:bg-secondary ${focusClass}`}><Mail aria-hidden="true" className="h-4 w-4" />Email order inquiry<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
-                                <p className="mt-2 text-xs leading-relaxed text-slate-500">Opens an email draft for you to review and send.</p>
-                                {draftReady && <p role="status" className="mt-3 rounded-xl border border-orange-100 bg-white p-3 text-sm leading-relaxed text-secondary">Review and send the draft from your email app. Your cart stays here.</p>}
+                                {/* Guests log in first and then land on checkout */}
+                                <Link href={user ? "/checkout" : "/login?next=%2Fcheckout"} className={`mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 text-base font-bold text-white transition-colors hover:bg-secondary ${focusClass}`}>Proceed to checkout<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+                                {userLoaded && !user && <p className="mt-2 text-xs leading-relaxed text-slate-500">You&apos;ll log in or create an account first. Your cart stays here.</p>}
+                                <div className="mt-4 border-t border-orange-100 pt-3">
+                                    <a href={inquiryHref} onClick={() => setDraftReady(true)} className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-[#B93800] hover:text-secondary ${focusClass}`}><Mail aria-hidden="true" className="h-4 w-4" />Or ask about these items by email</a>
+                                    {draftReady && <p role="status" className="mt-2 rounded-xl border border-orange-100 bg-white p-3 text-sm leading-relaxed text-secondary">Review and send the draft from your email app. Your cart stays here.</p>}
+                                </div>
                                 <Link href="/contact" className={`mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-[#B93800] hover:text-secondary ${focusClass}`}><HeartHandshake aria-hidden="true" className="h-4 w-4" />Need a hand? Talk to us</Link>
                             </aside>
                         </div>

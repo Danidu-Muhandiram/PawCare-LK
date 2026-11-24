@@ -3,8 +3,11 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Search, ShoppingBag, Menu, X, ArrowRight, UserRound } from "lucide-react"
+import { Search, ShoppingBag, Menu, X, ArrowRight, UserRound, LayoutDashboard, Package, LogOut } from "lucide-react"
 import { useCart } from "@/lib/cart"
+import { useCurrentUser } from "@/lib/use-current-user"
+import { AccountMenu, initials } from "@/components/layout/AccountMenu"
+import { LogoutButton } from "@/components/account/LogoutButton"
 
 const NAV_LINKS = [
     { href: "/", label: "Home", mobileLabel: "Home" },
@@ -24,6 +27,7 @@ export function Header() {
     const onAuthPage = ["/login", "/register", "/forgot-password", "/reset-password"].includes(pathname)
     const loginHref = onAuthPage || pathname === "/" ? "/login" : `/login?next=${encodeURIComponent(pathname)}`
     const registerHref = onAuthPage || pathname === "/" ? "/register" : `/register?next=${encodeURIComponent(pathname)}`
+    const { user, loaded: userLoaded } = useCurrentUser()
 
     // UI States
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -172,7 +176,23 @@ export function Header() {
                             {cartCount > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-secondary">{cartCount > 99 ? "99+" : cartCount}</span>}
                         </Link>
 
-                        {/* Account: icon on small screens, text buttons on large screens */}
+                        {/* Account: icon on small screens, text buttons or name menu on large screens.
+                            Nothing shows until we know if someone is logged in, so it doesn't flicker. */}
+                        {!userLoaded ? (
+                            <span aria-hidden="true" className="h-11 w-11 lg:w-40" />
+                        ) : user ? (
+                            <>
+                                <Link
+                                    href="/account"
+                                    aria-label={`My account (${user.name})`}
+                                    className="flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+                                >
+                                    <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-xs font-black text-secondary">{initials(user.name)}</span>
+                                </Link>
+                                <div className="hidden lg:ml-2 lg:block"><AccountMenu user={user} /></div>
+                            </>
+                        ) : (
+                        <>
                         <Link
                             href={loginHref}
                             aria-label="Log in to your account"
@@ -196,6 +216,8 @@ export function Header() {
                                 Sign up
                             </Link>
                         </div>
+                        </>
+                        )}
 
                         {/* Mobile Hamburguer Menu Trigger */}
                         <button 
@@ -270,14 +292,28 @@ export function Header() {
                         ))}
                     </nav>
 
-                    <div className="mt-auto grid shrink-0 gap-3 border-t border-white/10 pt-6">
-                        <Link href={loginHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/30 text-base font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent">
-                            <UserRound aria-hidden="true" className="h-5 w-5" />Log in
-                        </Link>
-                        <Link href={registerHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors hover:bg-white hover:text-secondary focus-visible:outline-2 focus-visible:outline-accent">
-                            Create account
-                        </Link>
-                    </div>
+                    {user ? (
+                        <div className="mt-auto shrink-0 border-t border-white/10 pt-5">
+                            <div className="mb-3 flex items-center gap-3 px-1">
+                                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-black text-secondary">{initials(user.name)}</span>
+                                <div className="min-w-0"><p className="truncate font-bold">{user.name}</p><p className="truncate text-sm text-white/70">{user.email}</p></div>
+                            </div>
+                            <div className="grid gap-1 text-base font-bold">
+                                <Link href="/account" onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-4 hover:bg-white/5 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"><LayoutDashboard aria-hidden="true" className="h-5 w-5" />My account</Link>
+                                <Link href="/account/orders" onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-4 hover:bg-white/5 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"><Package aria-hidden="true" className="h-5 w-5" />My orders</Link>
+                                <LogoutButton onDone={() => setMobileMenuOpen(false)} className="flex min-h-12 w-full items-center gap-3 rounded-xl px-4 text-left text-white/80 hover:bg-white/5 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"><LogOut aria-hidden="true" className="h-5 w-5" />Log out</LogoutButton>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="mt-auto grid shrink-0 gap-3 border-t border-white/10 pt-6">
+                            <Link href={loginHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/30 text-base font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent">
+                                <UserRound aria-hidden="true" className="h-5 w-5" />Log in
+                            </Link>
+                            <Link href={registerHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors hover:bg-white hover:text-secondary focus-visible:outline-2 focus-visible:outline-accent">
+                                Create account
+                            </Link>
+                        </div>
+                    )}
 
                 </div>
             )}
