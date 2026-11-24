@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Search, ShoppingBag, Menu, X, ArrowRight } from "lucide-react"
+import { Search, ShoppingBag, Menu, X, ArrowRight, UserRound } from "lucide-react"
 import { useCart } from "@/lib/cart"
 
 const NAV_LINKS = [
@@ -20,6 +20,10 @@ export function Header() {
     const { items: cartItems } = useCart()
     const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
     const isActiveLink = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`))
+    // Send people back to this page after login, except from the auth pages themselves
+    const onAuthPage = ["/login", "/register", "/forgot-password", "/reset-password"].includes(pathname)
+    const loginHref = onAuthPage || pathname === "/" ? "/login" : `/login?next=${encodeURIComponent(pathname)}`
+    const registerHref = onAuthPage || pathname === "/" ? "/register" : `/register?next=${encodeURIComponent(pathname)}`
 
     // UI States
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -168,6 +172,31 @@ export function Header() {
                             {cartCount > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-secondary">{cartCount > 99 ? "99+" : cartCount}</span>}
                         </Link>
 
+                        {/* Account: icon on small screens, text buttons on large screens */}
+                        <Link
+                            href={loginHref}
+                            aria-label="Log in to your account"
+                            className="flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+                        >
+                            <UserRound aria-hidden="true" className="w-5 h-5" />
+                        </Link>
+                        <div className="hidden items-center gap-2 lg:ml-2 lg:flex">
+                            <Link
+                                href={loginHref}
+                                aria-current={pathname === "/login" ? "page" : undefined}
+                                className="inline-flex h-11 items-center rounded-xl px-3 text-sm font-bold text-white transition-colors hover:bg-white/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                Log in
+                            </Link>
+                            <Link
+                                href={registerHref}
+                                aria-current={pathname === "/register" ? "page" : undefined}
+                                className="inline-flex h-11 items-center rounded-xl bg-white px-4 text-sm font-bold text-secondary shadow-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                Sign up
+                            </Link>
+                        </div>
+
                         {/* Mobile Hamburguer Menu Trigger */}
                         <button 
                             ref={mobileMenuTriggerRef}
@@ -240,6 +269,15 @@ export function Header() {
                             </Link>
                         ))}
                     </nav>
+
+                    <div className="mt-auto grid shrink-0 gap-3 border-t border-white/10 pt-6">
+                        <Link href={loginHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/30 text-base font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent">
+                            <UserRound aria-hidden="true" className="h-5 w-5" />Log in
+                        </Link>
+                        <Link href={registerHref} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors hover:bg-white hover:text-secondary focus-visible:outline-2 focus-visible:outline-accent">
+                            Create account
+                        </Link>
+                    </div>
 
                 </div>
             )}
