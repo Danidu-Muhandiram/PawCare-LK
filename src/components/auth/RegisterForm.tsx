@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { registerInput } from "@/lib/schemas/auth"
-import { FormAlert, PasswordField, PasswordStrength, SubmitButton, TextField, demoSubmit } from "./fields"
-import { useZodForm } from "./useZodForm"
+import { FormAlert, PasswordField, PasswordStrength, SubmitButton, TextField, demoSubmit } from "@/components/forms/fields"
+import { useZodForm } from "@/components/forms/useZodForm"
 
 export function RegisterForm({ next }: { next: string }) {
     const form = useZodForm(registerInput, { name: "", email: "", phone: "", password: "" })

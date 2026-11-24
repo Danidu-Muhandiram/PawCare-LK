@@ -1,11 +1,62 @@
 "use client"
 
-import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react"
-import { AlertCircle, Check, CheckCircle2, Eye, EyeOff, Info, Loader2 } from "lucide-react"
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react"
+import { AlertCircle, Check, CheckCircle2, ChevronDown, Eye, EyeOff, Info, Loader2 } from "lucide-react"
 import { PASSWORD_RULES } from "@/lib/schemas/auth"
 
 import { focusRing } from "./styles"
 export { focusRing }
+
+type SelectFieldProps = {
+    label: string
+    error?: string
+    placeholder: string
+    options: readonly string[]
+} & Omit<SelectHTMLAttributes<HTMLSelectElement>, "id">
+
+export function SelectField({ label, error, placeholder, options, className, ...props }: SelectFieldProps) {
+    const id = useId()
+    const errorId = `${id}-error`
+    return (
+        <div className={className}>
+            <label htmlFor={id} className="block text-sm font-semibold text-secondary">{label}</label>
+            <div className="relative mt-1.5">
+                <select
+                    id={id}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={error ? errorId : undefined}
+                    className={`${inputBase} appearance-none pr-10 ${error ? "border-red-400 bg-red-50/40" : "border-slate-200"} ${props.value ? "" : "text-slate-400"}`}
+                    {...props}
+                >
+                    <option value="" disabled>{placeholder}</option>
+                    {options.map(option => <option key={option} value={option} className="text-secondary">{option}</option>)}
+                </select>
+                <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            </div>
+            {error && <FieldError id={errorId}>{error}</FieldError>}
+        </div>
+    )
+}
+
+export function CheckboxField({ label, description, checked, onChange }: { label: string; description?: string; checked: boolean; onChange: (checked: boolean) => void }) {
+    const id = useId()
+    return (
+        <div className="flex items-start gap-3">
+            <input
+                id={id}
+                type="checkbox"
+                checked={checked}
+                onChange={event => onChange(event.target.checked)}
+                aria-describedby={description ? `${id}-desc` : undefined}
+                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-slate-300 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            />
+            <div>
+                <label htmlFor={id} className="cursor-pointer text-sm font-semibold text-secondary">{label}</label>
+                {description && <p id={`${id}-desc`} className="text-xs text-slate-500">{description}</p>}
+            </div>
+        </div>
+    )
+}
 
 const inputBase =
     "block min-h-12 w-full min-w-0 rounded-xl border bg-slate-50/50 px-3 py-3 text-base text-secondary placeholder:text-slate-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 md:text-sm"

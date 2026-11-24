@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { AuthShell } from "@/components/auth/AuthShell"
 import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm"
-import { focusRing } from "@/components/auth/styles"
+import { focusRing } from "@/components/forms/styles"
 
 export const metadata: Metadata = { title: "Forgot password | Pet Shop" }
 

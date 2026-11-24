@@ -3,8 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { loginInput } from "@/lib/schemas/auth"
-import { FormAlert, PasswordField, SubmitButton, TextField, demoSubmit, focusRing } from "./fields"
-import { useZodForm } from "./useZodForm"
+import { FormAlert, PasswordField, SubmitButton, TextField, demoSubmit, focusRing } from "@/components/forms/fields"
+import { useZodForm } from "@/components/forms/useZodForm"
 
 export function LoginForm({ next }: { next: string }) {
     const form = useZodForm(loginInput, { email: "", password: "" })

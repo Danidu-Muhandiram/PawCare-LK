@@ -4,8 +4,8 @@ import { useState } from "react"
 import Link from "next/link"
 import { CircleCheck, LinkIcon } from "lucide-react"
 import { resetPasswordInput } from "@/lib/schemas/auth"
-import { PasswordField, PasswordStrength, SubmitButton, demoSubmit, focusRing } from "./fields"
-import { useZodForm } from "./useZodForm"
+import { PasswordField, PasswordStrength, SubmitButton, demoSubmit, focusRing } from "@/components/forms/fields"
+import { useZodForm } from "@/components/forms/useZodForm"
 
 const primaryLink = `inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-secondary ${focusRing}`
 

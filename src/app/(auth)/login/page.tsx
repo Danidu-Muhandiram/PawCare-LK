@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { AuthShell } from "@/components/auth/AuthShell"
 import { LoginForm } from "@/components/auth/LoginForm"
-import { focusRing } from "@/components/auth/styles"
+import { focusRing } from "@/components/forms/styles"
 import { safeNextPath } from "@/lib/form"
 
 export const metadata: Metadata = { title: "Log in | Pet Shop" }

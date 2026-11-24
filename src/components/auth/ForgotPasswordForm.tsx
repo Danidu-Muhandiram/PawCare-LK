@@ -3,8 +3,8 @@
 import { useState } from "react"
 import { MailCheck } from "lucide-react"
 import { forgotPasswordInput } from "@/lib/schemas/auth"
-import { SubmitButton, TextField, demoSubmit, focusRing } from "./fields"
-import { useZodForm } from "./useZodForm"
+import { SubmitButton, TextField, demoSubmit, focusRing } from "@/components/forms/fields"
+import { useZodForm } from "@/components/forms/useZodForm"
 
 export function ForgotPasswordForm() {
     const form = useZodForm(forgotPasswordInput, { email: "" })

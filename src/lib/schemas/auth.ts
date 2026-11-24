@@ -40,5 +40,20 @@ export const resetPasswordInput = z
         path: ["confirmPassword"],
     })
 
+export const changePasswordInput = z
+    .object({
+        currentPassword: z.string().min(1, "Enter your current password"),
+        password: newPassword,
+        confirmPassword: z.string().min(1, "Type your new password again"),
+    })
+    .refine(data => data.password === data.confirmPassword, {
+        message: "Passwords don't match",
+        path: ["confirmPassword"],
+    })
+    .refine(data => data.password !== data.currentPassword, {
+        message: "Choose a password different from your current one",
+        path: ["password"],
+    })
+
 export type LoginInput = z.infer<typeof loginInput>
 export type RegisterInput = z.infer<typeof registerInput>

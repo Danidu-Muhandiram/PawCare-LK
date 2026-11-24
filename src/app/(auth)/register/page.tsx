@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { AuthShell } from "@/components/auth/AuthShell"
 import { RegisterForm } from "@/components/auth/RegisterForm"
-import { focusRing } from "@/components/auth/styles"
+import { focusRing } from "@/components/forms/styles"
 import { safeNextPath } from "@/lib/form"
 
 export const metadata: Metadata = { title: "Create an account | Pet Shop" }
